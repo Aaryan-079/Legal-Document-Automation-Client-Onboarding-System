@@ -1,0 +1,335 @@
+{
+    "name": "Legal Document Automation + Client Onboarding System",
+    "flow": [
+        {
+            "id": 1,
+            "module": "typeform:WatchEventsWithResponses",
+            "version": 2,
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 900
+                }
+            }
+        },
+        {
+            "id": 2,
+            "module": "openai-gpt-3:CreateCompletion",
+            "version": 1,
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 900
+                }
+            }
+        },
+        {
+            "id": 3,
+            "module": "airtable:ActionCreateRecord",
+            "version": 3,
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 900
+                }
+            }
+        },
+        {
+            "id": 4,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 900
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 5,
+                            "module": "edenai:textsummarization",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1200,
+                                    "y": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": 6,
+                            "module": "docugenerate:generateDocument",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1500,
+                                    "y": 0
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 7,
+                            "module": "openai-gpt-3:CreateCompletion",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1200,
+                                    "y": 300
+                                }
+                            }
+                        },
+                        {
+                            "id": 8,
+                            "module": "docugenerate:generateDocument",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1500,
+                                    "y": 300
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 9,
+                            "module": "google-drive:uploadAFile",
+                            "version": 4,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1200,
+                                    "y": 1200
+                                }
+                            }
+                        },
+                        {
+                            "id": 10,
+                            "module": "docusign:CreateEnvelope",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1500,
+                                    "y": 1200
+                                }
+                            }
+                        },
+                        {
+                            "id": 11,
+                            "module": "stripe:createPaymentLink",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 1800,
+                                    "y": 1200
+                                }
+                            }
+                        },
+                        {
+                            "id": 12,
+                            "module": "email:ActionSendEmail",
+                            "version": 7,
+                            "metadata": {
+                                "designer": {
+                                    "x": 2100,
+                                    "y": 1200
+                                }
+                            }
+                        },
+                        {
+                            "id": 13,
+                            "module": "airtable:ActionUpdateRecords",
+                            "version": 3,
+                            "metadata": {
+                                "designer": {
+                                    "x": 2400,
+                                    "y": 1200
+                                }
+                            }
+                        },
+                        {
+                            "id": 14,
+                            "module": "notion:createAPage",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 2700,
+                                    "y": 1200
+                                }
+                            }
+                        },
+                        {
+                            "id": 15,
+                            "module": "builtin:BasicRouter",
+                            "version": 1,
+                            "mapper": null,
+                            "metadata": {
+                                "designer": {
+                                    "x": 3000,
+                                    "y": 1200
+                                }
+                            },
+                            "routes": [
+                                {
+                                    "flow": [
+                                        {
+                                            "id": 16,
+                                            "module": "dropbox:ActionUploadFile",
+                                            "version": 4,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3300,
+                                                    "y": 600
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "id": 17,
+                                            "module": "google-sheets:addRow",
+                                            "version": 2,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3600,
+                                                    "y": 600
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "flow": [
+                                        {
+                                            "id": 18,
+                                            "module": "airtable:ActionUpdateRecords",
+                                            "version": 3,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3300,
+                                                    "y": 900
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "flow": [
+                                        {
+                                            "id": 19,
+                                            "module": "airtable:ActionUpdateRecords",
+                                            "version": 3,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3300,
+                                                    "y": 1200
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "flow": [
+                                        {
+                                            "id": 20,
+                                            "module": "slack:CreateMessage",
+                                            "version": 4,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3300,
+                                                    "y": 1650
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "id": 21,
+                                            "module": "notion:createAPage",
+                                            "version": 1,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3600,
+                                                    "y": 1650
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "id": 22,
+                                            "module": "builtin:BasicRouter",
+                                            "version": 1,
+                                            "mapper": null,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 3900,
+                                                    "y": 1650
+                                                }
+                                            },
+                                            "routes": [
+                                                {
+                                                    "flow": [
+                                                        {
+                                                            "id": 23,
+                                                            "module": "email:ActionSendEmail",
+                                                            "version": 7,
+                                                            "metadata": {
+                                                                "designer": {
+                                                                    "x": 4200,
+                                                                    "y": 1500
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "flow": [
+                                                        {
+                                                            "id": 24,
+                                                            "module": "airtable:ActionCreateRecord",
+                                                            "version": 3,
+                                                            "metadata": {
+                                                                "designer": {
+                                                                    "x": 4200,
+                                                                    "y": 1800
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu2.make.com",
+        "notes": []
+    }
+}
